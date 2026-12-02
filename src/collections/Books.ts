@@ -15,7 +15,7 @@ export const Books: CollectionConfig = {
       }
     },
     {
-      name: 'book',
+      name: 'title',
       type: 'text',
       required: true,
     },

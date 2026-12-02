@@ -177,7 +177,7 @@ export interface Media {
 export interface Book {
   id: number;
   thumbnail?: (number | null) | Media;
-  book: string;
+  title: string;
   author?: string | null;
   isbn?: number | null;
   externalUrl?: string | null;
@@ -369,7 +369,7 @@ export interface MediaSelect<T extends boolean = true> {
  */
 export interface BooksSelect<T extends boolean = true> {
   thumbnail?: T;
-  book?: T;
+  title?: T;
   author?: T;
   isbn?: T;
   externalUrl?: T;

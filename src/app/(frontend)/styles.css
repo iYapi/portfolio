@@ -11,7 +11,7 @@ html {
   font-size: 18px;
   line-height: 32px;
 
-  background: rgb(0, 0, 0);
+  background: rgb(254, 248, 236);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -27,7 +27,7 @@ body {
   line-height: 32px;
 
   margin: 0;
-  color: rgb(1000, 1000, 1000);
+  color: rgb(0, 0, 0);
 
   @media (max-width: 1024px) {
     font-size: 15px;
@@ -42,6 +42,7 @@ img {
 }
 
 h1 {
+  color: rgb(0, 0, 0);
   margin: 40px 0;
   font-size: 64px;
   line-height: 70px;
@@ -94,7 +95,7 @@ svg {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  align-items: center;
+  align-items: start;
   height: 100vh;
   padding: 45px;
   max-width: 1024px;
@@ -108,12 +109,12 @@ svg {
   .content {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
+    align-items: start;
+    justify-content: start;
     flex-grow: 1;
 
     h1 {
-      text-align: center;
+      text-align: start;
     }
   }
 
@@ -153,9 +154,11 @@ svg {
 
     p {
       margin: 0;
+      color: rgb(0, 0, 0);
     }
 
     .codeLink {
+      color: rgb(1000, 1000, 1000);
       text-decoration: none;
       padding: 0 0.5rem;
       background: rgb(60, 60, 60);
