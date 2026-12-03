@@ -8,8 +8,8 @@ const courierPrime = Courier_Prime({
 })
 
 export const metadata = {
-  description: 'A blank template using Payload in a Next.js app.',
-  title: 'Payload Blank Template',
+  description: 'iYapi personal website.',
+  title: 'iYapi',
 }
 
 export default async function RootLayout(props: { children: React.ReactNode }) {
