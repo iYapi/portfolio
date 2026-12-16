@@ -3,7 +3,17 @@ import type { CollectionConfig } from 'payload'
 export const Articles: CollectionConfig = {
   slug: 'articles',
   access: {
-    read: () => true,
+    read: ({ req: { user } }) => {
+      if (user) {
+        return true
+      }
+
+      return {
+        status: {
+          equals: 'published',
+        },
+      }
+    },
   },
   admin: {
     useAsTitle: 'title',
