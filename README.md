@@ -1,67 +1,122 @@
-# Payload Blank Template
+# iYapi Portfolio
 
-This template comes configured with the bare minimum to get started on anything you need.
+Personal website and publishing platform built with Next.js 16, Payload CMS 3, PostgreSQL, and Tailwind CSS 4.
 
-## Quick start
+## Architecture
 
-This template can be deployed directly from our Cloud hosting and it will setup MongoDB and cloud S3 object storage for media.
+The application combines a Next.js App Router frontend with an embedded Payload CMS admin panel and PostgreSQL database in a single deployable Node.js service.
 
-## Quick Start - local setup
+```mermaid
+flowchart LR
+  Visitor["Visitor / Browser"] --> Frontend["Next.js App Router\n/, /articles, /articles/[slug]"]
+  Author["Admin Author"] --> Admin["Payload Admin Panel\n/admin"]
+  Frontend --> LocalAPI["Payload Local API\n(src/lib/articles.ts)"]
+  Admin --> PayloadCore["Payload CMS 3"]
+  LocalAPI --> PayloadCore
+  PayloadCore --> Postgres[("PostgreSQL")]
+  PayloadCore --> MediaStore[("Local Media Uploads\n/media")]
+```
 
-To spin up this template locally, follow these steps:
+## Prerequisites
 
-### Clone
+- **Node.js**: `^22.23.5`, `^24.22.3`, or `>=26.13.1`
+- **pnpm**: `^9`, `^10`, or `^11`
+- **PostgreSQL**: local instance or Docker container
 
-After you click the `Deploy` button above, you'll want to have standalone copy of this repo on your machine. If you've already cloned this repo, skip to [Development](#development).
+## Quick Start
 
-### Development
+1. Install dependencies:
 
-1. First [clone the repo](#clone) if you have not done so already
-2. `cd my-project && cp .env.example .env` to copy the example environment variables. You'll need to add the `MONGODB_URL` from your Cloud project to your `.env` if you want to use S3 storage and the MongoDB database that was created for you.
+   ```bash
+   pnpm install
+   ```
 
-3. `pnpm install && pnpm dev` to install dependencies and start the dev server
-4. open `http://localhost:3000` to open the app in your browser
+2. Create your environment file from the example:
 
-That's it! Changes made in `./src` will be reflected in your app. Follow the on-screen instructions to login and create your first admin user. Then check out [Production](#production) once you're ready to build and serve your app, and [Deployment](#deployment) when you're ready to go live.
+   ```bash
+   cp .env.example .env
+   ```
 
-#### Docker (Optional)
+3. Update `.env` with your PostgreSQL connection string and a secure `PAYLOAD_SECRET`.
 
-If you prefer to use Docker for local development instead of a local MongoDB instance, the provided docker-compose.yml file can be used.
+4. Start the development server:
 
-To do so, follow these steps:
+   ```bash
+   pnpm dev
+   ```
 
-- Modify the `MONGODB_URL` in your `.env` file to `mongodb://127.0.0.1/<dbname>`
-- Modify the `docker-compose.yml` file's `MONGODB_URL` to match the above `<dbname>`
-- Run `docker-compose up` to start the database, optionally pass `-d` to run in the background.
+5. Open the frontend at `http://localhost:3000` and the CMS admin panel at `http://localhost:3000/admin` to create your first admin user and publish content.
 
-## How it works
+## Configuration
 
-The Payload config is tailored specifically to the needs of most websites. It is pre-configured in the following ways:
+| Variable | Required | Description | Example |
+| :--- | :--- | :--- | :--- |
+| `DATABASE_URL` | Yes | PostgreSQL connection string used by `@payloadcms/db-postgres`. | `postgresql://postgres:postgres@127.0.0.1:5432/portfolio` |
+| `PAYLOAD_SECRET` | Yes | Secret key used by Payload to sign sessions and tokens. | `replace-with-a-long-random-secret` |
 
-### Collections
+## Routes and Content Model
 
-See the [Collections](https://payloadcms.com/docs/configuration/collections) docs for details on how to extend this functionality.
+### Frontend Routes
 
-- #### Users (Authentication)
+- `/` renders the `HomePage` global rich text content and featured articles.
+- `/articles` lists published articles sorted by `publishedAt` descending with pagination (`?page=N`).
+- `/articles/[slug]` renders a full article with cover image, published date, estimated reading time, dynamic SEO/OpenGraph metadata, and Lexical rich text body.
+- `/admin` opens the Payload CMS admin interface.
 
-  Users are auth-enabled collections that have access to the admin panel.
+Draft articles stay hidden from public visitors and public API requests; signed-in admin users can preview drafts directly on `/articles` and `/articles/[slug]`.
 
-  For additional help, see the official [Auth Example](https://github.com/payloadcms/payload/tree/3.x/examples/auth) or the [Authentication](https://payloadcms.com/docs/authentication/overview#authentication-overview) docs.
+### Payload Collections & Globals
 
-- #### Media
+- `articles`: Title, auto-generated unique slug, required cover image, excerpt, Lexical rich text content, author relation, `publishedAt`, and `status` (`draft` or `published`).
+- `books`: Thumbnail, title, author, ISBN, external URL, reading status, and genres.
+- `media`: Image upload collection with required `alt` text.
+- `users`: Auth-enabled admin accounts.
+- `home-page` (global): Intro rich text content plus curated `articles` and `books` relationships.
 
-  This is the uploads enabled collection. It features pre-configured sizes, focal point and manual resizing to help you manage your pictures.
+## Common Commands
 
-### Docker
+```bash
+pnpm dev
+pnpm build
+pnpm start
+pnpm lint
+pnpm test:int
+pnpm test:e2e
+pnpm generate:types
+```
 
-Alternatively, you can use [Docker](https://www.docker.com) to spin up this template locally. To do so, follow these steps:
+## Folder Layout
 
-1. Follow [steps 1 and 2 from above](#development), the docker-compose file will automatically use the `.env` file in your project root
-1. Next run `docker-compose up`
-1. Follow [steps 4 and 5 from above](#development) to login and create your first admin user
-
-That's it! The Docker instance will help you get up and running quickly while also standardizing the development environment across your teams.
-
-## Questions
-
-If you have any issues or questions, reach out to us on [Discord](https://discord.com/invite/payload) or start a [GitHub discussion](https://github.com/payloadcms/payload/discussions).
+```text
+src/
+├── app/
+│   ├── (frontend)/
+│   │   ├── articles/
+│   │   │   ├── [slug]/
+│   │   │   │   ├── not-found.tsx
+│   │   │   │   └── page.tsx
+│   │   │   └── page.tsx
+│   │   ├── layout.tsx
+│   │   ├── page.tsx
+│   │   └── styles.css
+│   └── (payload)/
+├── collections/
+│   ├── Articles.ts
+│   ├── Books.ts
+│   ├── Media.ts
+│   └── Users.ts
+├── components/
+│   └── articles/
+│       ├── ArticleCard.tsx
+│       └── ArticleCoverImage.tsx
+├── globals/
+│   └── HomePage.ts
+├── lib/
+│   ├── articleHelpers.ts
+│   ├── articles.ts
+│   └── auth.ts
+└── payload.config.ts
+tests/
+├── e2e/
+└── int/
+```
