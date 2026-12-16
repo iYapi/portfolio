@@ -26,7 +26,11 @@ export default async function HomePage() {
   return (
     <div className="home">
       <div className="content w-full">
-        {homePage.content && <RichText data={homePage.content} />}
+        {homePage.content && (
+          <div className="rich-text w-full">
+            <RichText data={homePage.content} />
+          </div>
+        )}
 
         <section className="mt-8 w-full">
           <div className="mb-3 flex items-baseline justify-between gap-4">
