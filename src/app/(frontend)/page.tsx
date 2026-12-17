@@ -60,17 +60,6 @@ export default async function HomePage() {
           )}
         </section>
       </div>
-      <div className="footer mt-12">
-        <p>Update this page by </p>
-        <a
-          className="codeLink"
-          href={payloadConfig.routes.admin}
-          rel="noopener noreferrer"
-          target="_blank"
-        >
-          <code>Go to admin panel</code>
-        </a>
-      </div>
     </div>
   )
 }
